@@ -14,7 +14,6 @@ function App() {
   const [loading, setLoading] = useState({ trends: false, topRestaurants: false });
 
   const [filters, setFilters] = useState(() => {
-    // Set date range to match the data (June 22-28, 2025)
     const startDate = new Date("2025-06-22");
     const endDate = new Date("2025-06-28");
 

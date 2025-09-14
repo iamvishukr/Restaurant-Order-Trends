@@ -1,7 +1,11 @@
-import React from 'react';
-import { TrendingUp, TrendingDown, DollarSign, ShoppingCart, Clock } from 'lucide-react';
-
-
+import React from "react";
+import {
+  TrendingUp,
+  TrendingDown,
+  DollarSign,
+  ShoppingCart,
+  Clock,
+} from "lucide-react";
 
 export function TrendsChart({ trends, loading }) {
   if (loading) {
@@ -22,7 +26,9 @@ export function TrendsChart({ trends, loading }) {
   if (trends.length === 0) {
     return (
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Trends</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          Order Trends
+        </h3>
         <div className="text-center py-8 text-gray-500">
           No data available for the selected filters
         </div>
@@ -30,13 +36,14 @@ export function TrendsChart({ trends, loading }) {
     );
   }
 
-  const maxOrders = Math.max(...trends.map(t => t.orders_count));
-  const maxRevenue = Math.max(...trends.map(t => t.revenue));
+  const maxOrders = Math.max(...trends.map((t) => t.orders_count));
+  const maxRevenue = Math.max(...trends.map((t) => t.revenue));
+  const maxAOV = Math.max(...trends.map((t) => t.average_order_value));
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-6">Order Trends</h3>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="p-4 bg-blue-50 rounded-lg">
           <div className="flex items-center justify-between">
@@ -49,11 +56,13 @@ export function TrendsChart({ trends, loading }) {
             <ShoppingCart className="h-8 w-8 text-blue-500" />
           </div>
         </div>
-        
+
         <div className="p-4 bg-green-50 rounded-lg">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-green-600 font-medium">Total Revenue</p>
+              <p className="text-sm text-green-600 font-medium">
+                Total Revenue
+              </p>
               <p className="text-2xl font-bold text-green-900">
                 ${trends.reduce((sum, t) => sum + t.revenue, 0).toFixed(2)}
               </p>
@@ -61,29 +70,38 @@ export function TrendsChart({ trends, loading }) {
             <DollarSign className="h-8 w-8 text-green-500" />
           </div>
         </div>
-        
+
         <div className="p-4 bg-orange-50 rounded-lg">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-orange-600 font-medium">Avg Order Value</p>
+              <p className="text-sm text-orange-600 font-medium">
+                Avg Order Value
+              </p>
               <p className="text-2xl font-bold text-orange-900">
-                ${(trends.reduce((sum, t) => sum + t.average_order_value, 0) / trends.length).toFixed(2)}
+                $
+                {(
+                  trends.reduce((sum, t) => sum + t.average_order_value, 0) /
+                  trends.length
+                ).toFixed(2)}
               </p>
             </div>
             <TrendingUp className="h-8 w-8 text-orange-500" />
           </div>
         </div>
       </div>
-      
+
       <div className="space-y-4">
         {trends.map((trend, index) => (
-          <div key={trend.date} className="border border-gray-200 rounded-lg p-4">
+          <div
+            key={trend.date}
+            className="border border-gray-200 rounded-lg p-4"
+          >
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-medium text-gray-900">
-                {new Date(trend.date).toLocaleDateString('en-US', {
-                  weekday: 'short',
-                  month: 'short',
-                  day: 'numeric'
+                {new Date(trend.date).toLocaleDateString("en-US", {
+                  weekday: "short",
+                  month: "short",
+                  day: "numeric",
                 })}
               </h4>
               <div className="flex items-center space-x-4 text-sm text-gray-600">
@@ -93,7 +111,7 @@ export function TrendsChart({ trends, loading }) {
                 </div>
               </div>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <div className="flex items-center justify-between text-sm mb-1">
@@ -101,35 +119,41 @@ export function TrendsChart({ trends, loading }) {
                   <span className="font-medium">{trend.orders_count}</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
+                  <div
                     className="bg-blue-500 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${(trend.orders_count / maxOrders) * 100}%` }}
+                    style={{
+                      width: `${(trend.orders_count / maxOrders) * 100}%`,
+                    }}
                   />
                 </div>
               </div>
-              
+
               <div>
                 <div className="flex items-center justify-between text-sm mb-1">
                   <span className="text-gray-600">Revenue</span>
                   <span className="font-medium">${trend.revenue}</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
+                  <div
                     className="bg-green-500 h-2 rounded-full transition-all duration-300"
                     style={{ width: `${(trend.revenue / maxRevenue) * 100}%` }}
                   />
                 </div>
               </div>
-              
+
               <div>
                 <div className="flex items-center justify-between text-sm mb-1">
                   <span className="text-gray-600">Avg Order</span>
-                  <span className="font-medium">${trend.average_order_value}</span>
+                  <span className="font-medium">
+                    ${trend.average_order_value}
+                  </span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div 
+                  <div
                     className="bg-orange-500 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${(trend.average_order_value / 100) * 100}%` }}
+                    style={{
+                      width: `${(trend.average_order_value / maxAOV) * 100}%`,
+                    }}
                   />
                 </div>
               </div>

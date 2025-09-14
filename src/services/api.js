@@ -1,6 +1,5 @@
 import { mockRestaurants, mockOrders } from "../data/mockData.js";
 
-// Simulate API delays
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export class ApiService {
@@ -67,7 +66,6 @@ export class ApiService {
       return true;
     });
 
-    // Group by date
     const dateGroups = {};
     orders.forEach((order) => {
       const orderDate = new Date(order.order_time).toISOString().split("T")[0];
@@ -77,7 +75,6 @@ export class ApiService {
       dateGroups[orderDate].push(order);
     });
 
-    // Calculate trends
     return Object.entries(dateGroups)
       .map(([date, dayOrders]) => {
         const revenue = dayOrders.reduce(
@@ -86,7 +83,6 @@ export class ApiService {
         );
         const averageOrderValue = revenue / dayOrders.length;
 
-        // Calculate peak hour
         const hourCounts = {};
         dayOrders.forEach((order) => {
           const hour = new Date(order.order_time).getHours();
@@ -121,7 +117,6 @@ export class ApiService {
       return orderDate >= startDate && orderDate <= endDate;
     });
 
-    // Group by restaurant
     const restaurantGroups = {};
     orders.forEach((order) => {
       if (!restaurantGroups[order.restaurant_id]) {
@@ -130,7 +125,6 @@ export class ApiService {
       restaurantGroups[order.restaurant_id].push(order);
     });
 
-    // Calculate metrics and sort
     const results = Object.entries(restaurantGroups).map(
       ([restaurantId, orders]) => {
         const restaurant = mockRestaurants.find(
